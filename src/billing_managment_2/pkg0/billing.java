@@ -3,15 +3,24 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package billing_managment_2.pkg0;
+import com.google.zxing.BarcodeFormat;
+import com.google.zxing.WriterException;
+import com.google.zxing.client.j2se.MatrixToImageWriter;
+import com.google.zxing.common.BitMatrix;
+import com.google.zxing.qrcode.QRCodeWriter;
 import com.itextpdf.text.BaseColor;
+import com.itextpdf.text.DocumentException;
 import com.itextpdf.text.Element;
+import java.sql.PreparedStatement;
 import com.itextpdf.text.Font;
+import com.itextpdf.text.Image;
 import com.itextpdf.text.Paragraph;
 import com.itextpdf.text.pdf.PdfPTable;
 import com.itextpdf.text.pdf.PdfWriter;
 import java.awt.Desktop;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.sql.*;
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
@@ -55,53 +64,57 @@ public class billing extends javax.swing.JFrame {
 
         jScrollPane1 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
+        jPanel1 = new javax.swing.JPanel();
+        jLabel21 = new javax.swing.JLabel();
+        jTextField12 = new javax.swing.JTextField();
         jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jSeparator1 = new javax.swing.JSeparator();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
-        jLabel9 = new javax.swing.JLabel();
+        jSeparator1 = new javax.swing.JSeparator();
+        jPanel2 = new javax.swing.JPanel();
         jTextField1 = new javax.swing.JTextField();
         jTextField2 = new javax.swing.JTextField();
-        jTextField3 = new javax.swing.JTextField();
-        jTextField4 = new javax.swing.JTextField();
+        jLabel8 = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
         jLabel10 = new javax.swing.JLabel();
+        jTextField3 = new javax.swing.JTextField();
         jLabel11 = new javax.swing.JLabel();
-        jSeparator2 = new javax.swing.JSeparator();
-        jLabel12 = new javax.swing.JLabel();
-        jLabel13 = new javax.swing.JLabel();
-        jTextField5 = new javax.swing.JTextField();
-        jLabel14 = new javax.swing.JLabel();
+        jTextField4 = new javax.swing.JTextField();
+        jLabel3 = new javax.swing.JLabel();
+        jPanel3 = new javax.swing.JPanel();
         jTextField6 = new javax.swing.JTextField();
+        jLabel26 = new javax.swing.JLabel();
         jLabel15 = new javax.swing.JLabel();
+        jDateChooser1 = new com.toedter.calendar.JDateChooser();
         jTextField7 = new javax.swing.JTextField();
+        jDateChooser2 = new com.toedter.calendar.JDateChooser();
         jLabel16 = new javax.swing.JLabel();
+        jButton5 = new javax.swing.JButton();
         jTextField8 = new javax.swing.JTextField();
         jLabel17 = new javax.swing.JLabel();
         jTextField9 = new javax.swing.JTextField();
-        jSeparator3 = new javax.swing.JSeparator();
         jButton1 = new javax.swing.JButton();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        jTable2 = new javax.swing.JTable();
+        jTextField5 = new javax.swing.JTextField();
+        jLabel14 = new javax.swing.JLabel();
+        jLabel22 = new javax.swing.JLabel();
+        jLabel12 = new javax.swing.JLabel();
+        jLabel13 = new javax.swing.JLabel();
+        jPanel4 = new javax.swing.JPanel();
+        jLabel23 = new javax.swing.JLabel();
+        jComboBox1 = new javax.swing.JComboBox<>();
         jLabel18 = new javax.swing.JLabel();
         jLabel19 = new javax.swing.JLabel();
         jLabel20 = new javax.swing.JLabel();
-        jLabel21 = new javax.swing.JLabel();
         jTextField10 = new javax.swing.JTextField();
         jTextField11 = new javax.swing.JTextField();
-        jTextField12 = new javax.swing.JTextField();
         jButton2 = new javax.swing.JButton();
         jButton3 = new javax.swing.JButton();
         jButton4 = new javax.swing.JButton();
-        jLabel22 = new javax.swing.JLabel();
-        jLabel26 = new javax.swing.JLabel();
-        jDateChooser1 = new com.toedter.calendar.JDateChooser();
-        jDateChooser2 = new com.toedter.calendar.JDateChooser();
-        jButton5 = new javax.swing.JButton();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTable2 = new javax.swing.JTable();
+        jSeparator2 = new javax.swing.JSeparator();
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -117,44 +130,53 @@ public class billing extends javax.swing.JFrame {
         jScrollPane1.setViewportView(jTable1);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setLocation(new java.awt.Point(100, 150));
+        setLocation(new java.awt.Point(20, 80));
         setUndecorated(true);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bms/billing frame.png"))); // NOI18N
-        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(61, 24, -1, 98));
+        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bms/Billing ani.gif"))); // NOI18N
-        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(144, 24, -1, -1));
-        getContentPane().add(jSeparator1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 152, 1164, 10));
+        jLabel21.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel21.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bms/doctor.png"))); // NOI18N
+        jLabel21.setText("Prescribed By :");
+        jPanel1.add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(100, 100, -1, -1));
 
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jTextField12.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jTextField12.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextField12ActionPerformed(evt);
+            }
+        });
+        jPanel1.add(jTextField12, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 100, 150, -1));
+
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bms/Estimate.png"))); // NOI18N
+        jPanel1.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 6, -1, 98));
+
+        jLabel4.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bms/Calendar.png"))); // NOI18N
         jLabel4.setText("Date :");
-        getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(895, 35, -1, -1));
+        jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(977, 38, -1, -1));
 
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel5.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bms/Clock.png"))); // NOI18N
         jLabel5.setText("Time :");
-        getContentPane().add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(895, 98, -1, -1));
+        jPanel1.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(977, 101, -1, -1));
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel6.setText("jLabel6");
-        getContentPane().add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(1018, 35, -1, -1));
+        jPanel1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(1124, 38, -1, -1));
 
         jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jLabel7.setText("jLabel7");
-        getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(1018, 98, -1, -1));
+        jPanel1.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(1124, 101, -1, -1));
+        jPanel1.add(jSeparator1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 147, 1230, 0));
 
-        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel3.setText("Buyer Details :");
-        getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 168, -1, -1));
+        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1250, 140));
 
-        jLabel8.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel8.setText("Name");
-        getContentPane().add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(24, 202, -1, -1));
-
-        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel9.setText("Contact No");
-        getContentPane().add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(299, 202, -1, -1));
+        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jTextField1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jTextField1.addActionListener(new java.awt.event.ActionListener() {
@@ -162,7 +184,7 @@ public class billing extends javax.swing.JFrame {
                 jTextField1ActionPerformed(evt);
             }
         });
-        getContentPane().add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(81, 199, 200, -1));
+        jPanel2.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(96, 42, 200, -1));
 
         jTextField2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jTextField2.addActionListener(new java.awt.event.ActionListener() {
@@ -170,42 +192,42 @@ public class billing extends javax.swing.JFrame {
                 jTextField2ActionPerformed(evt);
             }
         });
-        getContentPane().add(jTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(392, 199, 200, -1));
+        jPanel2.add(jTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(425, 42, 200, -1));
+
+        jLabel8.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bms/Name.png"))); // NOI18N
+        jLabel8.setText("Name");
+        jPanel2.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 45, -1, -1));
+
+        jLabel9.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bms/Contact.png"))); // NOI18N
+        jLabel9.setText("Contact No");
+        jPanel2.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(314, 45, -1, -1));
+
+        jLabel10.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bms/Email.png"))); // NOI18N
+        jLabel10.setText("Email");
+        jPanel2.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(643, 45, -1, -1));
 
         jTextField3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        getContentPane().add(jTextField3, new org.netbeans.lib.awtextra.AbsoluteConstraints(663, 199, 200, -1));
+        jPanel2.add(jTextField3, new org.netbeans.lib.awtextra.AbsoluteConstraints(719, 42, 200, -1));
+
+        jLabel11.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bms/Address.png"))); // NOI18N
+        jLabel11.setText("Address");
+        jPanel2.add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(937, 48, -1, -1));
 
         jTextField4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        getContentPane().add(jTextField4, new org.netbeans.lib.awtextra.AbsoluteConstraints(951, 199, 200, -1));
+        jPanel2.add(jTextField4, new org.netbeans.lib.awtextra.AbsoluteConstraints(1028, 45, 200, -1));
 
-        jLabel10.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel10.setText("Email");
-        getContentPane().add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(610, 202, -1, -1));
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel3.setText("Buyer Details :");
+        jPanel2.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 11, -1, -1));
 
-        jLabel11.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel11.setText("Address");
-        getContentPane().add(jLabel11, new org.netbeans.lib.awtextra.AbsoluteConstraints(881, 202, -1, -1));
-        getContentPane().add(jSeparator2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 231, 1164, 10));
+        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 146, 1250, -1));
 
-        jLabel12.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel12.setText("Product Details :");
-        getContentPane().add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 247, -1, -1));
-
-        jLabel13.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel13.setText("Product ID");
-        getContentPane().add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 281, -1, -1));
-
-        jTextField5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jTextField5.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField5ActionPerformed(evt);
-            }
-        });
-        getContentPane().add(jTextField5, new org.netbeans.lib.awtextra.AbsoluteConstraints(97, 278, 100, -1));
-
-        jLabel14.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel14.setText("Product Name");
-        getContentPane().add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(215, 281, -1, -1));
+        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jTextField6.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jTextField6.addActionListener(new java.awt.event.ActionListener() {
@@ -213,29 +235,51 @@ public class billing extends javax.swing.JFrame {
                 jTextField6ActionPerformed(evt);
             }
         });
-        getContentPane().add(jTextField6, new org.netbeans.lib.awtextra.AbsoluteConstraints(328, 278, 200, -1));
+        jPanel3.add(jTextField6, new org.netbeans.lib.awtextra.AbsoluteConstraints(340, 48, 200, -1));
 
-        jLabel15.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel26.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel26.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bms/Expired.png"))); // NOI18N
+        jLabel26.setText("EXP");
+        jPanel3.add(jLabel26, new org.netbeans.lib.awtextra.AbsoluteConstraints(732, 87, -1, -1));
+
+        jLabel15.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel15.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bms/Money_Bag.png"))); // NOI18N
         jLabel15.setText("Rate");
-        getContentPane().add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(546, 281, -1, -1));
+        jPanel3.add(jLabel15, new org.netbeans.lib.awtextra.AbsoluteConstraints(558, 51, -1, -1));
+
+        jDateChooser1.setDateFormatString("dd-MM-y");
+        jPanel3.add(jDateChooser1, new org.netbeans.lib.awtextra.AbsoluteConstraints(612, 87, -1, -1));
 
         jTextField7.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        getContentPane().add(jTextField7, new org.netbeans.lib.awtextra.AbsoluteConstraints(593, 278, 71, -1));
+        jPanel3.add(jTextField7, new org.netbeans.lib.awtextra.AbsoluteConstraints(628, 48, 71, -1));
 
-        jLabel16.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jDateChooser2.setDateFormatString("dd-MM-y");
+        jPanel3.add(jDateChooser2, new org.netbeans.lib.awtextra.AbsoluteConstraints(798, 87, -1, -1));
+
+        jLabel16.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
         jLabel16.setText("Quantity");
-        getContentPane().add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(682, 281, -1, -1));
+        jPanel3.add(jLabel16, new org.netbeans.lib.awtextra.AbsoluteConstraints(717, 51, -1, -1));
+
+        jButton5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bms/Clear Symbol.png"))); // NOI18N
+        jButton5.setText("Remove");
+        jButton5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton5ActionPerformed(evt);
+            }
+        });
+        jPanel3.add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(1080, 80, -1, -1));
 
         jTextField8.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        getContentPane().add(jTextField8, new org.netbeans.lib.awtextra.AbsoluteConstraints(757, 278, 71, -1));
+        jPanel3.add(jTextField8, new org.netbeans.lib.awtextra.AbsoluteConstraints(788, 48, 71, -1));
 
-        jLabel17.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel17.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel17.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bms/description.png"))); // NOI18N
         jLabel17.setText("Description");
-        getContentPane().add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(846, 281, -1, -1));
+        jPanel3.add(jLabel17, new org.netbeans.lib.awtextra.AbsoluteConstraints(877, 51, -1, -1));
 
         jTextField9.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        getContentPane().add(jTextField9, new org.netbeans.lib.awtextra.AbsoluteConstraints(939, 278, 200, -1));
-        getContentPane().add(jSeparator3, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 346, 1152, 10));
+        jPanel3.add(jTextField9, new org.netbeans.lib.awtextra.AbsoluteConstraints(988, 48, 200, -1));
 
         jButton1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         jButton1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bms/add.png"))); // NOI18N
@@ -245,7 +289,104 @@ public class billing extends javax.swing.JFrame {
                 jButton1ActionPerformed(evt);
             }
         });
-        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(940, 310, -1, -1));
+        jPanel3.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(990, 80, -1, -1));
+
+        jTextField5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jTextField5.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextField5ActionPerformed(evt);
+            }
+        });
+        jPanel3.add(jTextField5, new org.netbeans.lib.awtextra.AbsoluteConstraints(91, 48, 100, -1));
+
+        jLabel14.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bms/Supplement_Bottle.png"))); // NOI18N
+        jLabel14.setText("Product Name");
+        jPanel3.add(jLabel14, new org.netbeans.lib.awtextra.AbsoluteConstraints(209, 51, -1, -1));
+
+        jLabel22.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel22.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bms/manufacture.png"))); // NOI18N
+        jLabel22.setText("MFG");
+        jPanel3.add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(544, 87, -1, -1));
+
+        jLabel12.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel12.setText("Product Details :");
+        jPanel3.add(jLabel12, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 17, -1, -1));
+
+        jLabel13.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        jLabel13.setText("Product ID");
+        jPanel3.add(jLabel13, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 51, -1, -1));
+
+        getContentPane().add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 223, 1250, 120));
+
+        jPanel4.setBackground(new java.awt.Color(173, 11, 142));
+        jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel23.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel23.setText("Payment Mode:");
+        jPanel4.add(jLabel23, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 160, -1, -1));
+
+        jComboBox1.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jComboBox1.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "CASH", "ONLINE", "DUE", "CARD", " " }));
+        jPanel4.add(jComboBox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(920, 160, 150, -1));
+
+        jLabel18.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel18.setText("Calculation Details :");
+        jPanel4.add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 30, -1, -1));
+
+        jLabel19.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel19.setText("Total :");
+        jPanel4.add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 60, -1, -1));
+
+        jLabel20.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel20.setText("Paid Amount :");
+        jPanel4.add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(800, 110, -1, -1));
+
+        jTextField10.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jTextField10.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextField10ActionPerformed(evt);
+            }
+        });
+        jPanel4.add(jTextField10, new org.netbeans.lib.awtextra.AbsoluteConstraints(920, 60, 150, -1));
+
+        jTextField11.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jTextField11.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextField11ActionPerformed(evt);
+            }
+        });
+        jPanel4.add(jTextField11, new org.netbeans.lib.awtextra.AbsoluteConstraints(920, 110, 150, -1));
+
+        jButton2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bms/Save_icon.png"))); // NOI18N
+        jButton2.setText("Save");
+        jButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton2ActionPerformed(evt);
+            }
+        });
+        jPanel4.add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(1110, 60, 90, -1));
+
+        jButton3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bms/Reset.png"))); // NOI18N
+        jButton3.setText("Reset");
+        jButton3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton3ActionPerformed(evt);
+            }
+        });
+        jPanel4.add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(1110, 110, -1, -1));
+
+        jButton4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bms/close Jframe.png"))); // NOI18N
+        jButton4.setText("Close");
+        jButton4.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton4ActionPerformed(evt);
+            }
+        });
+        jPanel4.add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(1110, 160, -1, -1));
 
         jTable2.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -263,98 +404,14 @@ public class billing extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
+        jTable2.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jTable2.setGridColor(new java.awt.Color(255, 255, 255));
         jScrollPane2.setViewportView(jTable2);
 
-        getContentPane().add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(12, 368, 620, 170));
+        jPanel4.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(6, 6, 555, 227));
 
-        jLabel18.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel18.setText("Calculation Details :");
-        getContentPane().add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(654, 368, -1, -1));
-
-        jLabel19.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel19.setText("Total :");
-        getContentPane().add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(654, 402, -1, -1));
-
-        jLabel20.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel20.setText("Paid Amount :");
-        getContentPane().add(jLabel20, new org.netbeans.lib.awtextra.AbsoluteConstraints(654, 453, -1, -1));
-
-        jLabel21.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel21.setText("Prescribed By :");
-        getContentPane().add(jLabel21, new org.netbeans.lib.awtextra.AbsoluteConstraints(654, 504, -1, -1));
-
-        jTextField10.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        getContentPane().add(jTextField10, new org.netbeans.lib.awtextra.AbsoluteConstraints(771, 399, 150, -1));
-
-        jTextField11.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jTextField11.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField11ActionPerformed(evt);
-            }
-        });
-        getContentPane().add(jTextField11, new org.netbeans.lib.awtextra.AbsoluteConstraints(771, 450, 150, -1));
-
-        jTextField12.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jTextField12.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jTextField12ActionPerformed(evt);
-            }
-        });
-        getContentPane().add(jTextField12, new org.netbeans.lib.awtextra.AbsoluteConstraints(771, 501, 150, -1));
-
-        jButton2.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jButton2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bms/save.png"))); // NOI18N
-        jButton2.setText("Save");
-        jButton2.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton2ActionPerformed(evt);
-            }
-        });
-        getContentPane().add(jButton2, new org.netbeans.lib.awtextra.AbsoluteConstraints(959, 399, -1, -1));
-
-        jButton3.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jButton3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bms/Reset.png"))); // NOI18N
-        jButton3.setText("Reset");
-        jButton3.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton3ActionPerformed(evt);
-            }
-        });
-        getContentPane().add(jButton3, new org.netbeans.lib.awtextra.AbsoluteConstraints(959, 450, -1, -1));
-
-        jButton4.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jButton4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bms/close Jframe.png"))); // NOI18N
-        jButton4.setText("Close");
-        jButton4.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton4ActionPerformed(evt);
-            }
-        });
-        getContentPane().add(jButton4, new org.netbeans.lib.awtextra.AbsoluteConstraints(959, 501, -1, -1));
-
-        jLabel22.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel22.setText("MFG");
-        getContentPane().add(jLabel22, new org.netbeans.lib.awtextra.AbsoluteConstraints(546, 317, -1, -1));
-
-        jLabel26.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jLabel26.setText("EXP");
-        getContentPane().add(jLabel26, new org.netbeans.lib.awtextra.AbsoluteConstraints(714, 317, -1, -1));
-
-        jDateChooser1.setDateFormatString("dd-MM-y");
-        getContentPane().add(jDateChooser1, new org.netbeans.lib.awtextra.AbsoluteConstraints(594, 317, -1, -1));
-
-        jDateChooser2.setDateFormatString("dd-MM-y");
-        getContentPane().add(jDateChooser2, new org.netbeans.lib.awtextra.AbsoluteConstraints(757, 317, -1, -1));
-
-        jButton5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        jButton5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/bms/add.png"))); // NOI18N
-        jButton5.setText("Remove");
-        jButton5.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButton5ActionPerformed(evt);
-            }
-        });
-        getContentPane().add(jButton5, new org.netbeans.lib.awtextra.AbsoluteConstraints(1032, 310, -1, -1));
+        getContentPane().add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 348, 1250, 239));
+        getContentPane().add(jSeparator2, new org.netbeans.lib.awtextra.AbsoluteConstraints(980, 140, 270, 0));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -446,22 +503,32 @@ public class billing extends javax.swing.JFrame {
     private void jTextField5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField5ActionPerformed
         // TODO add your handling code here:
         String pId=jTextField5.getText().toUpperCase();
-        try
-        {
-          Connection con=connectionprovider.getCon();
-          Statement st=con.createStatement();
-          ResultSet rs=st.executeQuery("select * from product where pId='"+pId+"'");
-          if (rs.next())
-          {
-              jTextField6.setText(rs.getString(2));
-              jTextField7.setText(rs.getString(3));
-              jTextField8.setText("1");
-              jTextField9.setText(rs.getString(4));
-              jDateChooser1.setDate(rs.getDate(7));
-              jDateChooser2.setDate(rs.getDate(8));
-          }
+        
+    try {
+        // Establish database connection
+        Connection con = connectionprovider.getCon();
+        
+        // Use PreparedStatement for safety and proper parameter handling
+        String query = "SELECT * FROM product WHERE pId LIKE ?";
+        PreparedStatement pst = con.prepareStatement(query);
+        pst.setString(1, pId + "%");  // Use '%' for pattern matching
+
+        ResultSet rs = pst.executeQuery();
+        
+        // Check if a result was returned
+        if (rs.next()) {
+            // Populate fields with product details
+            jTextField5.setText(rs.getString("pId"));   
+            jTextField6.setText(rs.getString("pName")); // Assuming column 2 is pName
+            jTextField7.setText(rs.getString("rate")); // Assuming column 3 is rate
+            jTextField8.setText("1"); // Default quantity
+            jTextField9.setText(rs.getString("description")); // Assuming column 4 is description
+            jDateChooser1.setDate(rs.getDate("mfgDate")); // Assuming column 7 is mfgDate
+            jDateChooser2.setDate(rs.getDate("expDate")); // Assuming column 8 is expDate
+        } 
           else
           {
+              jTextField5.setText(""); 
               jTextField6.setText("");
               jTextField7.setText("");
               jTextField8.setText("");
@@ -482,33 +549,74 @@ public class billing extends javax.swing.JFrame {
         // TODO add your handling code here:
         float Price=Float.parseFloat(jTextField7.getText());
         int Quantity=Integer.parseInt(jTextField8.getText());
+        if (Quantity <= 0) 
+        {
+        JOptionPane.showMessageDialog(null, "Item is empty. Please enter a valid quantity.");
+        return; // Exit the method to prevent further actions
+        }
+        
+         // Update the product quantity in the database
+            String pId = jTextField5.getText();
+            try {
+                Connection con = connectionprovider.getCon();
+                Statement st = con.createStatement();
+                
+                 // Check current quantity in the database before updating
+                String checkQuery = "SELECT quantity FROM product WHERE pId = '" + pId + "'";
+                ResultSet rs = st.executeQuery(checkQuery);
+                if (rs.next()) {
+                 int currentQuantity = rs.getInt("quantity");
+                 // Ensure quantity does not go negative
+                if (currentQuantity < Quantity) {
+                JOptionPane.showMessageDialog(null, "Insufficient quantity in stock. Available: " + currentQuantity);
+                return; // Exit the method to prevent further actions
+                }
+            }
+        
+                
         float Total=Price*Quantity;
-         String formattedTotal = String.format("%.2f", Total);
+        String formattedTotal = String.format("%.2f", Total);
+        
+        
         DefaultTableModel model=(DefaultTableModel)jTable2.getModel();
         model.addRow(new Object[]{SlNo++,jTextField6.getText(),jTextField9.getText(),jDateChooser1.getDate(),jDateChooser2.getDate(),Price,Quantity,formattedTotal});
         finalTotal=finalTotal+Total;
 //        String finalTotal1=String.valueOf(finalTotal);
         String finalTotal1 = String.format("%.2f", finalTotal);
         jTextField10.setText(finalTotal1);
+        
+           
+                // Update the quantity in the database
+            String query = "UPDATE product SET quantity = quantity - " + Quantity + " WHERE pId = '" + pId + "'";
+            st.executeUpdate(query);
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(null, e);
+        }
     }//GEN-LAST:event_jButton1ActionPerformed
-
+    private static int fileCounter = 0;
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         // TODO add your handling code here:
         String Name=jTextField1.getText();
         String ContactNo=jTextField2.getText();
         String Email=jTextField3.getText();
         String Address=jTextField4.getText();
-        String Path="C:\\Users\\KIIT\\Documents\\NetBeansProjects\\billing_managment_2.0";
+        String payment_mode=jComboBox1.getSelectedItem().toString();
+        String Path="C:\\Users\\KIIT\\Desktop\\billing_managment_2.0";
         com.itextpdf.text.Document doc=new com.itextpdf.text.Document();
+       
+
         try
         {
-            String fileName = Path + "\\" + Name + " " + jLabel6.getText() + ".pdf";
+            
+            String fileName = Path + "\\" + Name + " " + jLabel6.getText() + " " + (++fileCounter) + ".pdf";
             PdfWriter.getInstance(doc, new FileOutputStream(fileName));
             doc.open();
+            
             Font titleFont = new Font(Font.FontFamily.HELVETICA, 28, Font.BOLD, BaseColor.BLACK);
             Paragraph title = new Paragraph("SRI BALAJI MEDICALS\n", titleFont);
             title.setAlignment(Element.ALIGN_CENTER);
             doc.add(title);
+            
             Paragraph paragraph1=new Paragraph("Contact Number:(+91)9973994585\n\n");
             paragraph1.setAlignment(Element.ALIGN_CENTER);
             doc.add(paragraph1);
@@ -533,7 +641,7 @@ public class billing extends javax.swing.JFrame {
             //-------------------------------->
   
             tbl.addCell("Sl.No");
-            tbl.addCell("Name");
+            tbl.addCell("PName");
             tbl.addCell("Description");
             tbl.addCell("MFG");
             tbl.addCell("EXP");
@@ -571,8 +679,17 @@ public class billing extends javax.swing.JFrame {
                 tbl.addCell(s);     
             }
             doc.add(tbl);
-            Paragraph paragraph3=new Paragraph("\nTotal :"+jTextField10.getText()+"\nPaidAmount :"+jTextField11.getText()+"\n\nThanks You for Visiting! Please Come Again\nBALAJI MEDICALS");///------>"\nReturnAmount :"+jTextField12.getText()+
+            
+            String totalAmount=jTextField10.getText();
+            Paragraph paragraph3=new Paragraph("\nTotal :"+totalAmount+"\nPaidAmount :"+jTextField11.getText()+"\nPayment Mode :"+payment_mode+"\n\nThanks You for Visiting! Please Come Again\nBALAJI MEDICALS");///------>"\nReturnAmount :"+jTextField12.getText()+
             doc.add(paragraph3);
+            //GENERATING UPI QR CODE 
+            String qrCodePath = generateUPIQRCode(jTextField11.getText());
+            if (qrCodePath != null) {
+            addQRCodeToPDF(doc, qrCodePath);
+            }
+            //
+            doc.close();
             JOptionPane.showMessageDialog(null, "Bill is Generated!");
             File file = new File(fileName);
         if (file.exists()) {
@@ -580,6 +697,33 @@ public class billing extends javax.swing.JFrame {
         } else {
             JOptionPane.showMessageDialog(null, "File not found: " + fileName);
         }
+        
+        
+        
+        
+        
+        //////////////////////////////////////LOg the sale in the Database
+         try (Connection con = connectionprovider.getCon();
+             PreparedStatement ps = con.prepareStatement("INSERT INTO daily_sales (sale_date, sale_time, customer_name, total_amount, payment_mode, products) VALUES (?, ?, ?, ?, ?, ?)")) {
+
+           java.sql.Timestamp currentTimestamp = new java.sql.Timestamp(System.currentTimeMillis());
+            ps.setDate(1, new java.sql.Date(currentTimestamp.getTime()));
+            ps.setTime(2, new java.sql.Time(currentTimestamp.getTime()));
+            ps.setString(3, Name);
+            ps.setFloat(4, Float.parseFloat(jTextField10.getText()));
+            ps.setString(5, payment_mode);
+            ps.setString(6, jTextField6.getText());
+
+            ps.executeUpdate();
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error logging sale: " + e.getMessage());
+        }
+
+        
+        
+        ///////////////////////////////////////  
+        
             setVisible(false);
             new billing().setVisible(true);
         }
@@ -587,9 +731,39 @@ public class billing extends javax.swing.JFrame {
         {
             JOptionPane.showMessageDialog(null, e);
         }
+        finally{
         doc.close();
-               
+        }
     }//GEN-LAST:event_jButton2ActionPerformed
+
+    
+    private String generateUPIQRCode(String totalAmount) {
+    String upiId = "7856928365@ptyes"; // Replace with your actual UPI ID
+    String payeeName = "Vishal Agnihotri"; // Replace with your name
+    String qrData = "upi://pay?pa=" + upiId + "&pn=" + payeeName + "&am=" + totalAmount + "&cu=INR";
+    String filePath = "C:\\Users\\KIIT\\Desktop\\billing_managment_2.0\\qr_code.png";
+
+    QRCodeWriter qrCodeWriter = new QRCodeWriter();
+    try {
+        BitMatrix bitMatrix = qrCodeWriter.encode(qrData, BarcodeFormat.QR_CODE, 200, 200);
+        MatrixToImageWriter.writeToFile(bitMatrix, "PNG", new File(filePath));
+        return filePath; // Return the path of the generated QR code
+    } catch (WriterException | IOException e) {
+        JOptionPane.showMessageDialog(this, "Error generating QR code: " + e.getMessage());
+        return null;
+    }
+}
+
+private void addQRCodeToPDF(com.itextpdf.text.Document doc, String qrCodePath) {
+    try {
+        Image qrImage = Image.getInstance(qrCodePath);
+        qrImage.scaleToFit(100, 100); // Adjust the size as needed
+        qrImage.setAlignment(Element.ALIGN_LEFT);
+        doc.add(qrImage);
+    } catch (DocumentException | IOException e) {
+        JOptionPane.showMessageDialog(this, "Error adding QR code to PDF: " + e.getMessage());
+    }
+}
 
     private void jTextField12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField12ActionPerformed
         // TODO add your handling code here:
@@ -633,20 +807,73 @@ public class billing extends javax.swing.JFrame {
     }//GEN-LAST:event_jTextField6ActionPerformed
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
-        // TODO add your handling code here:
-        DefaultTableModel model=(DefaultTableModel)jTable2.getModel();
-             
-            if(jTable2.getSelectedRow() == -1) {
-            JOptionPane.showMessageDialog(this, "Select a Row");
+//         TODO add your handling code here:
+//        DefaultTableModel model=(DefaultTableModel)jTable2.getModel();
+//             
+//            if(jTable2.getSelectedRow() == -1) {
+//            JOptionPane.showMessageDialog(this, "Select a Row");
+//            } else {
+//             
+//            float removedTotal = Float.parseFloat(model.getValueAt(jTable2.getSelectedRow(), 7).toString());
+//            model.removeRow(jTable2.getSelectedRow());
+//            finalTotal -= removedTotal;
+//            String finalTotalFormatted = String.format("%.2f", finalTotal);
+//            jTextField10.setText(finalTotalFormatted);
+//            }
+//           
+         DefaultTableModel model = (DefaultTableModel) jTable2.getModel();
+
+    if (jTable2.getSelectedRow() == -1) {
+        JOptionPane.showMessageDialog(this, "Select a Row");
+        return; // Exit if no row is selected
+    }
+
+    try {
+        int selectedRow = jTable2.getSelectedRow();
+        float removedTotal = Float.parseFloat(model.getValueAt(selectedRow, 7).toString());
+        String pId = jTextField5.getText();        
+        int quantity = Integer.parseInt(model.getValueAt(selectedRow, 6).toString()); // Quantity
+        
+        // Remove the selected row from the table
+        model.removeRow(selectedRow);
+
+        // Update final total
+        finalTotal -= removedTotal;
+        String finalTotalFormatted = String.format("%.2f", finalTotal);
+        jTextField10.setText(finalTotalFormatted);
+
+        // Update the product quantity in the database
+        try (Connection con = connectionprovider.getCon();
+             PreparedStatement ps = con.prepareStatement("UPDATE product SET quantity = quantity + ? WHERE pId = ?")) {
+
+            ps.setInt(1, quantity);
+            ps.setString(2, pId);
+            
+            int rowsAffected = ps.executeUpdate();
+            if (rowsAffected == 0) {
+                JOptionPane.showMessageDialog(null, "No product found with ID: " + pId);
             } else {
-             
-            float removedTotal = Float.parseFloat(model.getValueAt(jTable2.getSelectedRow(), 7).toString());
-            model.removeRow(jTable2.getSelectedRow());
-            finalTotal -= removedTotal;
-            String finalTotalFormatted = String.format("%.2f", finalTotal);
-            jTextField10.setText(finalTotalFormatted);
+                
+                 // Check the updated quantity and set activate status accordingly
+               
+                
+                
+                
+                JOptionPane.showMessageDialog(null, "Quantity and Activation status updated successfully.");
+            }
+
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Database error: " + e.getMessage());
         }
+
+    } catch (NumberFormatException e) {
+        JOptionPane.showMessageDialog(this, "Error parsing numeric values. Please check the data in the table.");
+    }
     }//GEN-LAST:event_jButton5ActionPerformed
+
+    private void jTextField10ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField10ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField10ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -689,6 +916,7 @@ public class billing extends javax.swing.JFrame {
     private javax.swing.JButton jButton3;
     private javax.swing.JButton jButton4;
     private javax.swing.JButton jButton5;
+    private javax.swing.JComboBox<String> jComboBox1;
     private com.toedter.calendar.JDateChooser jDateChooser1;
     private com.toedter.calendar.JDateChooser jDateChooser2;
     private javax.swing.JLabel jLabel1;
@@ -702,10 +930,10 @@ public class billing extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel17;
     private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel19;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel20;
     private javax.swing.JLabel jLabel21;
     private javax.swing.JLabel jLabel22;
+    private javax.swing.JLabel jLabel23;
     private javax.swing.JLabel jLabel26;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -714,11 +942,14 @@ public class billing extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparator2;
-    private javax.swing.JSeparator jSeparator3;
     private javax.swing.JTable jTable1;
     private javax.swing.JTable jTable2;
     private javax.swing.JTextField jTextField1;

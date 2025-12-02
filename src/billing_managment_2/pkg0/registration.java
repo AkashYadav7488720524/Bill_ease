@@ -5,6 +5,7 @@
 package billing_managment_2.pkg0;
 import java.sql.*;
 import javax.swing.JOptionPane;
+import java.sql.PreparedStatement;
 import project.connectionprovider;
 
 /**
@@ -150,41 +151,42 @@ public class registration extends javax.swing.JFrame {
             String name=jTextField2.getText();
             String email=jTextField3.getText();
             String mobileno=jTextField4.getText();
-            String passward=jPasswordField2.getText();
+            String password=jPasswordField2.getText();
             String securityQ=(String)jComboBox1.getSelectedItem();
             String answer=jTextField5.getText();
             
             
             Connection con = connectionprovider.getCon();
             Statement st = con.createStatement();
-               if (username.isEmpty() || name.isEmpty() || email.isEmpty() || mobileno.isEmpty() || passward.isEmpty() || securityQ == null || answer.isEmpty()) {
+               if (username.isEmpty() || name.isEmpty() || email.isEmpty() || mobileno.isEmpty() || password.isEmpty() || securityQ == null || answer.isEmpty()) {
             JOptionPane.showMessageDialog(null, "Please fill in all fields");
             return; // Exit the method if any field is empty
         }
 //            st.executeQuery("insert into registration (username,name,mobileno,email,passward,securityQ,answer) values ('"+username+"','"+name+"','"+mobileno+"','"+email+"','"+passward+"','"+securityQ+"','"+answer+"')"); 
           
-            PreparedStatement pst = con.prepareStatement("INSERT INTO registration (username, name, mobileno, email, passward, securityQ, answer) VALUES (?, ?, ?, ?, ?, ?, ?)");
+            PreparedStatement pst = con.prepareStatement("INSERT INTO registration (username, name, mobileno, email, password, securityQ, answer) VALUES (?, ?, ?, ?, ?, ?, ?)");
             pst.setString(1, username);
             pst.setString(2, name);
             pst.setString(3, mobileno);
             pst.setString(4, email);
-            pst.setString(5, passward);
+            pst.setString(5, password);
             pst.setString(6, securityQ);
             pst.setString(7, answer);
             pst.executeUpdate();
             JOptionPane.showMessageDialog(null, "Thanks for registration");
             setVisible(false);
-            new log().setVisible(true);
+            new login().setVisible(true);
         }
         catch(Exception e)
         {
-            JOptionPane.showMessageDialog(null,"Somthing Went Wrong !Plz try again");
+            JOptionPane.showMessageDialog(null,e);
         }
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         // TODO add your handling code here:
         setVisible(false);
+        new login().setVisible(true);
     }//GEN-LAST:event_jButton2ActionPerformed
 
     /**
